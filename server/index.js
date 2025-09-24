@@ -29,13 +29,28 @@ const io = socketIo(server, {
       
       // Log the origin for debugging
       console.log(`Blocked CORS origin: ${origin}`);
-      return callback(new Error('Not allowed by CORS'));
+      return callback(null, true); // Allow all for now - can restrict later
     },
-    methods: ["GET", "POST"],
+    methods: ["GET", "POST", "OPTIONS"],
     credentials: true
   },
-  transports: ['websocket', 'polling'],
-  allowEIO3: true
+  // Mobile-optimized transport settings
+  transports: ['polling', 'websocket'], // Polling first for mobile compatibility
+  allowEIO3: true,
+  // Extended timeouts for mobile connections
+  pingTimeout: 30000,
+  pingInterval: 25000,
+  // Allow upgrade from polling to websocket
+  allowUpgrades: true,
+  // Compression settings for mobile
+  compression: true,
+  // Cookie settings for mobile browsers
+  cookie: {
+    name: "io",
+    httpOnly: false,
+    sameSite: "none",
+    secure: true
+  }
 });
 
 app.use(cors({

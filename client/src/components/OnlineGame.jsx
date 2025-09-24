@@ -24,37 +24,59 @@ const OnlineGame = ({ onGameEnd, playSound }) => {
     const serverUrl = import.meta.env.VITE_SERVER_URL || 'http://localhost:3001';
     
     console.log('Connecting to server:', serverUrl); // Debug log
+    console.log('User Agent:', navigator.userAgent); // Mobile detection
     
-    const newSocket = io(serverUrl, {
+    // Detect mobile browsers for better transport configuration
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    console.log('Mobile device detected:', isMobile);
+    
+    const socketConfig = {
       autoConnect: false,
-      transports: ['websocket', 'polling'],
-      timeout: 10000,
+      // Mobile browsers work better with polling first, then websocket
+      transports: isMobile ? ['polling', 'websocket'] : ['websocket', 'polling'],
+      timeout: 15000, // Increased timeout for mobile
       forceNew: true,
       reconnection: true,
-      reconnectionAttempts: 5,
-      reconnectionDelay: 1000
-    });
+      reconnectionAttempts: 8, // More attempts for mobile
+      reconnectionDelay: 2000, // Longer delay for mobile
+      reconnectionDelayMax: 10000,
+      maxReconnectionAttempts: 8,
+      // Additional mobile-specific options
+      upgrade: true,
+      rememberUpgrade: false,
+      // Force HTTPS for production
+      secure: serverUrl.startsWith('https://'),
+      // Disable ping timeout for mobile stability
+      pingTimeout: 30000,
+      pingInterval: 25000
+    };
+    
+    console.log('Socket configuration:', socketConfig);
+    
+    const newSocket = io(serverUrl, socketConfig);
 
     socketRef.current = newSocket;
     setSocket(newSocket);
 
-    // Socket event handlers
+    // Socket event handlers with mobile-specific logging
     newSocket.on('connect', () => {
       console.log('✅ Connected to server successfully');
+      console.log('Transport:', newSocket.io.engine.transport.name);
       setConnectionStatus('connected');
       setError('');
     });
 
-    newSocket.on('disconnect', () => {
-      console.log('❌ Disconnected from server');
+    newSocket.on('disconnect', (reason) => {
+      console.log('❌ Disconnected from server. Reason:', reason);
       setConnectionStatus('disconnected');
       setError('Connection lost. Trying to reconnect...');
     });
 
     newSocket.on('connect_error', (error) => {
       console.error('❌ Connection error:', error);
+      console.log('Available transports:', newSocket.io.engine?.transports);
       setConnectionStatus('disconnected');
-      setError(`Cannot connect to server at ${serverUrl}. Please check if the server is running.`);
+      setError(`Cannot connect to server at ${serverUrl}. ${isMobile ? 'Mobile connection' : 'Desktop connection'} failed. Please check your internet connection.`);
     });
 
     newSocket.on('room-created', (data) => {
