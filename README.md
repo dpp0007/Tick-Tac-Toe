@@ -262,152 +262,7 @@ tic-tac-toe-arena/
 
 ## 🚀 Deployment
 
-### Deploy on Render (Recommended)
-
-Render offers free hosting for both frontend and backend services. Here's a complete step-by-step guide:
-
-#### 🔧 **Prerequisites**
-- ✅ [GitHub account](https://github.com)
-- ✅ [Render account](https://render.com) (free tier available)
-- ✅ Your project pushed to GitHub repository
-
----
-
-#### 📤 **Step 1: Prepare Your Repository**
-
-1. **Initialize Git (if not already done)**:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   ```
-
-2. **Push to GitHub**:
-   ```bash
-   git remote add origin https://github.com/yourusername/tic-tac-toe-arena.git
-   git push -u origin main
-   ```
-
----
-
-#### 🖥️ **Step 2: Deploy Backend Server**
-
-1. **Log in to [Render](https://render.com)**
-
-2. **Create New Web Service**:
-   - Click "New +" → "Web Service"
-   - Connect your GitHub repository
-   - Select your repository
-
-3. **Configure Backend Service**:
-   ```
-   Name: tic-tac-toe-backend (or any name you prefer)
-   Branch: main
-   Root Directory: server
-   Runtime: Node
-   Build Command: npm install
-   Start Command: npm start
-   ```
-
-4. **Add Environment Variables**:
-   - Go to "Environment" tab
-   - Add the following variables:
-   ```
-   NODE_ENV = production
-   FRONTEND_URL = https://your-frontend-app.onrender.com
-   ```
-   *(Replace with your actual frontend URL after deploying)*
-
-5. **Deploy**:
-   - Click "Create Web Service"
-   - Wait for deployment to complete
-   - **Save your backend URL**: `https://your-backend-app.onrender.com`
-
----
-
-#### 🌐 **Step 3: Deploy Frontend**
-
-1. **Create New Static Site**:
-   - Click "New +" → "Static Site"
-   - Connect the same GitHub repository
-
-2. **Configure Frontend Service**:
-   ```
-   Name: tic-tac-toe-frontend
-   Branch: main
-   Root Directory: client
-   Build Command: npm install && npm run build
-   Publish Directory: dist
-   ```
-
-3. **Add Environment Variables**:
-   - Go to "Environment" tab
-   - Add:
-   ```
-   VITE_SERVER_URL = https://your-backend-app.onrender.com
-   ```
-   *(Use the backend URL from Step 2)*
-
-4. **Deploy**:
-   - Click "Create Static Site"
-   - Wait for deployment to complete
-
----
-
-#### 🔄 **Step 4: Update Backend CORS**
-
-1. **Update Backend Environment**:
-   - Go to your backend service on Render
-   - Navigate to "Environment" tab
-   - Update `FRONTEND_URL` with your actual frontend URL:
-   ```
-   FRONTEND_URL = https://your-frontend-app.onrender.com
-   ```
-
-2. **Trigger Redeploy**:
-   - Go to "Manual Deploy" and click "Clear build cache & deploy"
-
----
-
-#### ✅ **Step 5: Test Your Deployment**
-
-1. **Open your frontend URL**: `https://your-frontend-app.onrender.com`
-2. **Test all game modes**:
-   - ✅ Local Multiplayer
-   - ✅ AI Opponent
-   - ✅ Online Multiplayer (create/join rooms)
-3. **Test mobile responsiveness**
-4. **Verify real-time multiplayer functionality**
-
----
-
-#### 🚨 **Common Issues & Solutions**
-
-**Issue: CORS Error**
-```
-Solution: Ensure FRONTEND_URL environment variable is set correctly in backend
-```
-
-**Issue: Build Failures**
-```
-Solution: Check Node.js version compatibility (requires Node 16+)
-```
-
-**Issue: Socket Connection Failed**
-```
-Solution: Verify VITE_SERVER_URL points to your backend service
-```
-
-**Issue: 404 on Refresh**
-```
-Solution: Add _redirects file to client/public/ with: /* /index.html 200
-```
-
----
-
-### Alternative Deployment Options
-
-#### Frontend Deployment (Vercel/Netlify)
+### Frontend Deployment (Vercel/Netlify)
 1. **Build the client**:
    ```bash
    cd client
@@ -415,13 +270,13 @@ Solution: Add _redirects file to client/public/ with: /* /index.html 200
    ```
 2. **Deploy the `dist` folder** to your hosting platform
 
-#### Backend Deployment (Railway/Heroku)
+### Backend Deployment (Railway/Render)
 1. **Deploy the server folder** to your hosting platform
 2. **Set environment variables**:
    ```
    NODE_ENV=production
    PORT=3001
-   FRONTEND_URL=https://your-frontend-domain.com
+   CORS_ORIGIN=https://your-frontend-domain.com
    ```
 
 ---

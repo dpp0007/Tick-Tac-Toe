@@ -20,9 +20,19 @@ const OnlineGame = ({ onGameEnd, playSound }) => {
 
   // Initialize socket connection
   useEffect(() => {
+    // Get server URL from environment variables or fallback to localhost
     const serverUrl = import.meta.env.VITE_SERVER_URL || 'http://localhost:3001';
+    
+    console.log('Connecting to server:', serverUrl); // Debug log
+    
     const newSocket = io(serverUrl, {
-      autoConnect: false
+      autoConnect: false,
+      transports: ['websocket', 'polling'],
+      timeout: 10000,
+      forceNew: true,
+      reconnection: true,
+      reconnectionAttempts: 5,
+      reconnectionDelay: 1000
     });
 
     socketRef.current = newSocket;
@@ -30,18 +40,21 @@ const OnlineGame = ({ onGameEnd, playSound }) => {
 
     // Socket event handlers
     newSocket.on('connect', () => {
+      console.log('✅ Connected to server successfully');
       setConnectionStatus('connected');
       setError('');
     });
 
     newSocket.on('disconnect', () => {
+      console.log('❌ Disconnected from server');
       setConnectionStatus('disconnected');
       setError('Connection lost. Trying to reconnect...');
     });
 
-    newSocket.on('connect_error', () => {
+    newSocket.on('connect_error', (error) => {
+      console.error('❌ Connection error:', error);
       setConnectionStatus('disconnected');
-      setError('Cannot connect to server. Please check if the server is running.');
+      setError(`Cannot connect to server at ${serverUrl}. Please check if the server is running.`);
     });
 
     newSocket.on('room-created', (data) => {

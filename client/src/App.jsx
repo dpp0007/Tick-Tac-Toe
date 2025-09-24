@@ -99,36 +99,19 @@ function App() {
         <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
           {/* Header */}
           <header className="sticky top-0 z-40 border-b border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm">
-            <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2 sm:py-4">
-              <div className="flex justify-between items-center h-12 sm:h-auto">
-                {/* Mobile Back Button */}
-                {gameMode && (
-                  <motion.button
-                    className="flex md:hidden items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors mr-2"
-                    onClick={handleBackToMenu}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.2 }}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <svg className="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                  </motion.button>
-                )}
-                
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+              <div className="flex justify-between items-center">
                 {/* Logo Section */}
                 <motion.div
-                  className="flex items-center space-x-2 sm:space-x-4 group flex-1 sm:flex-initial"
+                  className="flex items-center space-x-2 sm:space-x-4 group"
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, type: "spring" }}
                 >
-                  <AnimatedLogo size={32} className="sm:w-12 sm:h-12 group-hover:scale-110 transition-transform duration-300" />
+                  <AnimatedLogo size={36} className="sm:w-12 sm:h-12 group-hover:scale-110 transition-transform duration-300" />
                   <div className="flex flex-col">
                     <motion.h1 
-                      className="text-base sm:text-2xl font-bold bg-gradient-to-r from-gray-900 via-primary-600 to-gray-900 dark:from-white dark:via-primary-400 dark:to-white bg-clip-text text-transparent"
+                      className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-gray-900 via-primary-600 to-gray-900 dark:from-white dark:via-primary-400 dark:to-white bg-clip-text text-transparent"
                       whileHover={{ scale: 1.05 }}
                       animate={{ 
                         backgroundPosition: ["0%", "100%", "0%"]
@@ -156,16 +139,16 @@ function App() {
                 </motion.div>
                 
                 {/* Controls Section */}
-                <div className="flex items-center space-x-1 sm:space-x-3">
+                <div className="flex items-center space-x-2 sm:space-x-3">
                   {/* Mobile controls */}
-                  <div className="flex md:hidden items-center space-x-1">
-                    <div className="w-8 h-8 flex items-center justify-center">
+                  <div className="flex md:hidden items-center space-x-2">
+                    <div className="w-9 h-9 flex items-center justify-center">
                       <SoundToggle 
                         enabled={soundEnabled} 
                         onToggle={setSoundEnabled}
                       />
                     </div>
-                    <div className="w-8 h-8 flex items-center justify-center">
+                    <div className="w-9 h-9 flex items-center justify-center">
                       <ThemeToggle />
                     </div>
                   </div>
