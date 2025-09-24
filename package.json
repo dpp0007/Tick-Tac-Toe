@@ -1,0 +1,37 @@
+{
+  "name": "tic-tac-toe-arena",
+  "version": "1.0.0",
+  "description": "Full-stack multiplayer Tic Tac Toe game with React, Socket.IO, and AI",
+  "scripts": {
+    "install-all": "npm run install-server && npm run install-client",
+    "install-server": "cd server && npm install",
+    "install-client": "cd client && npm install",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "start": "concurrently \"npm run server:prod\" \"npm run client:prod\"",
+    "server:prod": "cd server && npm start",
+    "client:prod": "cd client && npm run preview",
+    "build": "cd client && npm run build",
+    "test": "echo \"Run tests in client and server directories\"",
+    "clean": "rm -rf client/node_modules server/node_modules client/dist"
+  },
+  "keywords": [
+    "tic-tac-toe",
+    "multiplayer",
+    "react",
+    "socket.io",
+    "game",
+    "ai",
+    "minimax"
+  ],
+  "author": "Tic Tac Toe Arena Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
